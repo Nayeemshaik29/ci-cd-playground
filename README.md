@@ -1,6 +1,35 @@
 # CI/CD Pipeline — Spring Boot + Docker + AWS EC2 + GitHub Actions
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.svg">
+    <img src=".github/assets/banner-dark.svg" width="100%" alt="CI/CD Playground: a pulse moves through build, image, push and deploy.">
+  </picture>
+</p>
+
+![Java](https://img.shields.io/badge/Java-21-0B1F3A?logo=openjdk&logoColor=4AA3FF)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1.1-0B1F3A?logo=springboot&logoColor=4AA3FF)
+![Docker](https://img.shields.io/badge/Docker-0B1F3A?logo=docker&logoColor=4AA3FF)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-0B1F3A?logo=githubactions&logoColor=9AE6B4)
+![AWS EC2](https://img.shields.io/badge/AWS-EC2-0B1F3A?logo=amazonec2&logoColor=9AE6B4)
+
+
 A complete, self-built CI/CD pipeline that takes a Spring Boot application from a `git push` to a live, running container on an AWS EC2 instance — fully automated with GitHub Actions.
+
+The app is a one-endpoint Spring Boot service (`GET /api/welcome`, port 8081). It exists to be deployed: the interesting part is the pipeline around it.
+
+> **Heads up:** the workflow file in this repository (`.github/workflows/deploy.yml`) builds the image with plain `docker build`. The Buildx `linux/arm64` build shown in section 4 is the fix for mistake 9 in section 7 (an ARM64 EC2 host cannot run an x86 image). Use the section 4 version when you deploy to an ARM64 host such as `t4g.nano`.
+
+## Run it locally
+
+```bash
+./mvnw clean package -DskipTests
+docker build -t spring-boot-app .
+docker run -p 8081:8081 spring-boot-app
+curl http://localhost:8081/api/welcome      # Welcome to Spring Boot!
+```
+
 
 ---
 
@@ -218,3 +247,10 @@ sequenceDiagram
     EC2->>EC2: docker run -d -p 8081:8081
     EC2-->>Dev: Application LIVE at http://<EC2_IP>:8081
 ```
+
+---
+
+## Author
+
+**Shaik Nayeem Basha**, Associate Software Engineer.
+[GitHub](https://github.com/Nayeemshaik29) · [LinkedIn](https://www.linkedin.com/in/Nayeemshaik29)
